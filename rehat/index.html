@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kejar Kertas · ICC NEXIS</title>
 <meta name="description" content="Kejar Kertas — permainan rehat ICC NEXIS. Tangkap kertas, jadikan digital, elak kopi tumpah.">
-<meta name="theme-color" content="#0f2a4d">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -115,6 +116,81 @@ kbd { font: 700 11.5px/1 "Plus Jakarta Sans", sans-serif; border: 1px solid var(
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* ===== ICC NEXIS premium theme — sama dengan halaman utama (override token & kepala di atas) ===== */
+:root {
+  --latar: #fbfbfc; --permukaan: #ffffff; --permukaan-2: #f4f5f6;
+  --teks: #0f1011; --teks-2: #62666d; --garis: #e6e7ea;
+  --aksen: #0f8f78; --amber: #0f8f78; --hijau: #0f8f78; --utama: #0f8f78;
+  --padang: #f4f5f6; --grid: #e6e7ea;
+  --cahaya: rgba(15,143,120,.14); --sorot: inset 0 1px 0 rgba(255,255,255,.9);
+  --bayang: 0 1px 2px rgba(15,16,17,.04), 0 8px 24px -12px rgba(15,16,17,.10);
+  --btn-latar: #0f1011; --btn-teks: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --latar: #08090a; --permukaan: #0f1011; --permukaan-2: #161718;
+    --teks: #f7f8f8; --teks-2: #8a8f98; --garis: #1f2125;
+    --aksen: #3cc9a8; --amber: #3cc9a8; --utama: #3cc9a8; --hijau: #169b83;
+    --padang: #0c0d0e; --grid: #1a1b1d;
+    --cahaya: rgba(60,201,168,.16); --sorot: inset 0 1px 0 rgba(255,255,255,.05);
+    --bayang: 0 0 #0000; --btn-latar: #3cc9a8; --btn-teks: #04120f;
+  }
+}
+:root[data-theme="dark"] {
+  --latar: #08090a; --permukaan: #0f1011; --permukaan-2: #161718;
+  --teks: #f7f8f8; --teks-2: #8a8f98; --garis: #1f2125;
+  --aksen: #3cc9a8; --amber: #3cc9a8; --utama: #3cc9a8; --hijau: #169b83;
+  --padang: #0c0d0e; --grid: #1a1b1d;
+  --cahaya: rgba(60,201,168,.16); --sorot: inset 0 1px 0 rgba(255,255,255,.05);
+  --bayang: 0 0 #0000; --btn-latar: #3cc9a8; --btn-teks: #04120f;
+}
+body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; letter-spacing: -.006em; -webkit-font-smoothing: antialiased; }
+:where(body) :is(.kepala h1, .kad h2, .panel h2, .lapisan h2, .papan-kepala h2, .hud b, .skor-akhir, .senarai-papan .no, .senarai-papan .mata) {
+  font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -.025em;
+}
+
+/* Kepala: kanvas gelap + satu cahaya teal + grid halus (ganti blok navy) */
+.kepala { background: transparent; color: var(--teks); }
+.kepala::before {
+  background: radial-gradient(60% 80% at 50% -10%, var(--cahaya), transparent 70%),
+    linear-gradient(var(--garis) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--garis) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(80% 100% at 50% 0%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(80% 100% at 50% 0%, #000 30%, transparent 80%);
+}
+.kepala::after { display: none; }
+.kepala h1 { letter-spacing: -.035em; }
+.kepala p { color: var(--teks-2); }
+.label-atas { letter-spacing: .02em; text-transform: none; font-weight: 500; font-size: 13px; }
+.balik, .cip {
+  background: color-mix(in srgb, var(--permukaan) 70%, transparent); border: 1px solid var(--garis); color: var(--teks-2);
+  box-shadow: var(--sorot); font-weight: 500;
+}
+.balik:hover, .cip:hover { background: var(--permukaan); color: var(--teks); }
+:root:not([data-theme="dark"]) .balik img { filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .balik img { filter: none; } }
+.tajuk .lencana { box-shadow: var(--sorot); border: 1px solid var(--garis); border-radius: 14px; }
+
+/* Kad & butang */
+.kad, .pentas { border-radius: 16px; box-shadow: var(--sorot), var(--bayang); }
+.kad-video { border-radius: 14px; box-shadow: var(--sorot), var(--bayang); }
+.kad-video:hover { transform: none; }
+.hud div, .zon, .item { border-radius: 12px; }
+.btn { border-radius: 10px; font-weight: 500; }
+.btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
+.btn:active { transform: scale(.96); }
+.btn.utama { background: var(--btn-latar); border-color: var(--btn-latar); color: var(--btn-teks); }
+.segmen { border-radius: 12px; box-shadow: var(--sorot); }
+.segmen button { border-radius: 8px; font-weight: 500; }
+html:root:is([data-theme], :not([data-theme])) .segmen button.aktif { background: var(--teks); color: var(--latar); }
+.tajuk-kecil, .bab-tajuk { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; }
+.ajak .bulat { background: var(--permukaan-2); color: var(--aksen); border: 1px solid var(--garis); }
+
+/* Bingkai video tutorial: neutral, bukan navy */
+.bingkai-skrin { background: #08090a; box-shadow: 0 0 0 1px var(--garis), 0 24px 60px -24px rgba(0,0,0,.55); }
+.bar-pelayar { background: #161718; }
+.bar-pelayar span { background: #0f1011; color: #8a8f98; }
 </style>
 </head>
 <body>
@@ -469,7 +545,7 @@ kbd { font: 700 11.5px/1 "Plus Jakarta Sans", sans-serif; border: 1px solid var(
     cx.fillStyle = '#d99a1e'; bulat(-w / 2, -h / 2 - 4, w * .45, 8, 3); cx.fill();
     cx.fillStyle = warna.emas; bulat(-w / 2, -h / 2, w, h, 4); cx.fill();
     cx.fillStyle = 'rgba(255,255,255,.35)'; cx.fillRect(-w / 2 + 4, -h / 2 + 4, w - 8, 3);
-    cx.fillStyle = '#7a4f00'; cx.font = '800 11px Montserrat, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillStyle = '#7a4f00'; cx.font = '600 11px Inter, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
     cx.fillText('+5', 0, 2);
     cx.restore();
   }
@@ -518,11 +594,11 @@ kbd { font: 700 11.5px/1 "Plus Jakarta Sans", sans-serif; border: 1px solid var(
     cx.textAlign = 'center'; cx.textBaseline = 'middle';
     teksTerapung.forEach(t => {
       cx.globalAlpha = Math.min(1, t.hayat / .4);
-      cx.fillStyle = t.w; cx.font = '800 16px Montserrat, sans-serif'; cx.fillText(t.teks, t.x, t.y);
+      cx.fillStyle = t.w; cx.font = '600 16px Inter, sans-serif'; cx.fillText(t.teks, t.x, t.y);
     });
     cx.globalAlpha = 1;
     if (jalan && gandaan() > 1) {
-      cx.textAlign = 'right'; cx.fillStyle = warna.hijau; cx.font = '800 14px Montserrat, sans-serif';
+      cx.textAlign = 'right'; cx.fillStyle = warna.hijau; cx.font = '600 14px Inter, sans-serif';
       cx.fillText('x' + gandaan() + ' · ' + rentetan + ' berturut', W - 12, 16);
     }
   }
