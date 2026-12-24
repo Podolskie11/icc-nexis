@@ -1,6 +1,6 @@
 # ICC NEXIS — Digital Ecosystem
 
-**One platform. Every system.** Pintu masuk tunggal ke sistem dalaman warga ICC (**e-PinjamAset**, **e-LogKenderaan**, **e-TempahanRuang** dan **e-TemplateGambar**).
+**One platform. Every system.** Pintu masuk tunggal ke sistem dalaman warga ICC (**e-PinjamAset**, **e-LogKenderaan**, **e-TempahanRuang**, **e-TemplateGambar** dan **e-Surat**).
 Portal ini ialah **PWA (Progressive Web App)**, jadi ia boleh di-*install* di Android, iPhone dan komputer tanpa melalui Play Store atau App Store. Ia dihoskan secara percuma di **GitHub Pages**.
 
 ## Cara ia berfungsi
@@ -9,7 +9,8 @@ Portal ini ialah **PWA (Progressive Web App)**, jadi ia boleh di-*install* di An
 Telefon / PC ──► ICC NEXIS (GitHub Pages)
                     ├─► e-PinjamAset     ┐ Google sahkan akaun @uthm.edu.my
                     ├─► e-LogKenderaan   │ Setiap sistem semak senarai pengguna & peranannya sendiri
-                    └─► e-TempahanRuang  ┘
+                    ├─► e-TempahanRuang  │
+                    └─► e-Surat          ┘
 ```
 
 - Portal hanya mengandungi **pautan**. Ia tidak menyimpan data atau kata laluan.

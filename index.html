@@ -54,6 +54,14 @@
       warna: '#8b5cf6',
       ikon: '<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="8" rx="1"/><path d="M7 19h10"/>',
       logo: 'icons/sistem/templategambar.png'
+    },
+    {
+      nama: 'e-Surat',
+      keterangan: 'Daftar surat masuk & keluar ICC',
+      url: 'https://script.google.com/a/macros/uthm.edu.my/s/AKfycbweubtga3a48tH_gn5KFrIHQ3umArSsEU-RsEQX6FgTiyU8Ym6fuc_WjkbRaa0ZmDOKkw/exec',
+      warna: '#c42e57',
+      ikon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+      logo: 'icons/sistem/esurat.svg'
     }
   ];
   const DOMAIN = 'uthm.edu.my';
@@ -75,7 +83,7 @@
   const TIP = [
     ['video', 'Baru pertama kali? Tonton <b>Tutorial video</b> di bahagian Panduan — setiap langkah boleh ditekan.'],
     ['loceng', 'Tekan ikon <b>loceng</b> dalam e-PinjamAset untuk lihat status permohonan anda — tiada lagi emel bertimbun.'],
-    ['papan', 'Di komputer, tekan kekunci <b>1</b> hingga <b>4</b> untuk terus membuka sistem.'],
+    ['papan', 'Di komputer, tekan kekunci <b>1</b> hingga <b>5</b> untuk terus membuka sistem.'],
     ['kalendar', 'Buka <b>Jadual Ruang</b> dalam e-TempahanRuang dan klik slot kosong untuk terus menempah bilik.'],
     ['cetak', 'Penyelia boleh <b>Jana Borang</b> log kenderaan bulanan — siap untuk dicetak dalam format A4.'],
     ['telefon', 'Pasang ICC NEXIS di telefon supaya ia sentiasa ada di skrin utama, macam aplikasi biasa.'],
@@ -351,6 +359,7 @@ a.kad-sistem:focus-visible { outline: 2px solid color-mix(in srgb, var(--warna) 
   .kad-sistem .lencana-ikon.ada-logo { width: 60px; height: 60px; border-radius: 14px; }
   .kad-sistem .lencana-ikon.ada-logo img { width: 46px; height: 46px; }
   .kad-sistem { grid-template-columns: 1fr; align-content: start; gap: 20px; padding: 24px; min-height: 230px; }
+  .kad-sistem:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
   .kad-sistem h2 { font-size: 18px; }
   .kad-sistem .anak-panah { display: none; }
   .kad-sistem .buka { display: inline-flex; }

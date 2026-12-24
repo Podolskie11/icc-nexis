@@ -1,6 +1,6 @@
 // Service worker: simpan rangka Portal supaya ia dibuka pantas & boleh dipasang sebagai app.
 // Naikkan VERSI setiap kali index.html dikemas kini supaya telefon pengguna dapat versi baharu.
-const VERSI = 'icc-nexis-v17';
+const VERSI = 'icc-nexis-v18';
 const FAIL = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const FAIL = [
   './icons/sistem/logkenderaan.png',
   './icons/sistem/tempahanruang.png',
   './icons/sistem/templategambar.png',
+  './icons/sistem/esurat.svg',
   './rehat/',
   './rehat/index.html'
 ];
